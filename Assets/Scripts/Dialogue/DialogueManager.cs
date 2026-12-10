@@ -30,10 +30,10 @@ public class DialogueManager : MonoBehaviour
 
     //[SerializeField] private PlayerController player;
 
-    public DialogueVariables variables { get; private set; }
+    //public DialogueVariables variables { get; private set; }
 
-    [Header("Load Globals JSON")]
-    [SerializeField] private TextAsset loadGlobalsJSON;
+    //[Header("Load Globals JSON")]
+    //[SerializeField] private TextAsset loadGlobalsJSON;
 
 
     private void Awake()
@@ -46,7 +46,7 @@ public class DialogueManager : MonoBehaviour
         {
             Instance = this;
         }
-        variables = new DialogueVariables(loadGlobalsJSON);
+       // variables = new DialogueVariables(loadGlobalsJSON);
     }
 
     // Start is called before the first frame update
@@ -70,11 +70,12 @@ public class DialogueManager : MonoBehaviour
         {
             return;
         }
-        if (Input.GetKeyDown(KeyCode.Space))
-        {
-            ContinueStory();
-            ;
-        }
+        
+    }
+
+    public void ContinueDialogueInput()
+    {
+        ContinueStory();
     }
 
     public void EnterDialogueMode(TextAsset newStory, string name)
@@ -85,7 +86,7 @@ public class DialogueManager : MonoBehaviour
         isPlaying = true;
        // player.ChangeGamePlayState(isPlaying);
 
-        variables.StartLisening(currentStory);
+       // variables.StartLisening(currentStory);
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
 
@@ -101,7 +102,7 @@ public class DialogueManager : MonoBehaviour
         isPlaying = true;
         //player.ChangeGamePlayState(isPlaying);
 
-        variables.StartLisening(currentStory);
+        //variables.StartLisening(currentStory);
 
         ContinueStory();
 
@@ -110,7 +111,7 @@ public class DialogueManager : MonoBehaviour
     public void ExitDialogueMode()
     {
         Debug.Log("exit");
-        variables.StopListening(currentStory);
+        //variables.StopListening(currentStory);
         isPlaying = false;
         //player.ChangeGamePlayState(isPlaying);
         panel.SetActive(false);
