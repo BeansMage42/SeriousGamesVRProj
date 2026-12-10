@@ -22,11 +22,13 @@ public class DialogueManager : MonoBehaviour
     private float currentTypeSpeed;
     private bool isTyping;
     private char[] letters;
-
+    [SerializeField] private string font_name;
 
     private Story currentStory;
 
     public bool isPlaying { get; private set; }
+
+
 
     //[SerializeField] private PlayerController player;
 
@@ -52,7 +54,7 @@ public class DialogueManager : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        panel.SetActive(false);
+        //panel.SetActive(false);
         isPlaying = false;
         currentTypeSpeed = dialogueSpeed;
 
@@ -179,9 +181,23 @@ public class DialogueManager : MonoBehaviour
         dialogueText.text = "";
         isTyping = true;
         SetChoiceVisibility(false);
+        bool is_blurry = false;
+        //string string2 = "before \"inside\" after";
         for (int i = 0; i < toType.Length; i++)
         {
-
+            if (toType[i].Equals('^'))
+            {
+                is_blurry = !is_blurry;
+                if (is_blurry)
+                {
+                    dialogueText.text += $"<font=\"{font_name}\"><allcaps><alpha=#22>";
+                }
+                else
+                {
+                    dialogueText.text += "</font></allcaps><alpha=#FF>";
+                }
+                continue;
+            }
             dialogueText.text += toType[i];
             yield return new WaitForSeconds(currentTypeSpeed);
         }
