@@ -1,0 +1,189 @@
+{
+  "character_modules": {
+    "ea245bfb102b429aa0f7133a72ffc924": {
+      "name": "Aaron Archer-XL",
+      "jsonpath": "339e22612cc848b2835ce6e3a86b7b80.json",
+      "required_language_modules": {
+        "eng": {
+          "id": "module-b29fd6d748df29d8f67087d4ceb1ec81-6e618052e5f4d47d63d03d6e608dfc3a-2948f8991e777c5a42df283efa0947e5",
+          "version": {
+            "major": 3,
+            "minor": 0,
+            "patch": 1
+          }
+        }
+      },
+      "characters": [
+        "Aaron Archer"
+      ],
+      "quality": "ultrahigh",
+      "languages": {
+        "English": {
+          "languagecode": "eng",
+          "dialects": {
+            "English US": {
+              "iso639_2": "eng",
+              "iso639_3": "",
+              "glottocode": "",
+              "customdialect": "",
+              "iso3166_1": "US",
+              "iso3166_2": "US-IN",
+              "languagecode": "eng_US"
+            }
+          }
+        }
+      },
+      "version": {
+        "major": 4,
+        "minor": 0,
+        "patch": 1
+      },
+      "tags": {
+        "module_type": "ultrahigh"
+      }
+    },
+    "a3599ce5e6794eaea33a1c312adb3d17": {
+      "name": "Denel Honeyball-XL",
+      "jsonpath": "72c81a6256805affa1fdf18050c1a491.json",
+      "required_language_modules": {
+        "eng": {
+          "id": "module-b29fd6d748df29d8f67087d4ceb1ec81-6e618052e5f4d47d63d03d6e608dfc3a-2948f8991e777c5a42df283efa0947e5",
+          "version": {
+            "major": 3,
+            "minor": 0,
+            "patch": 1
+          }
+        }
+      },
+      "characters": [
+        "Denel Honeyball"
+      ],
+      "quality": "ultrahigh",
+      "languages": {
+        "English": {
+          "languagecode": "eng",
+          "dialects": {
+            "English GB": {
+              "iso639_2": "eng",
+              "iso639_3": "",
+              "glottocode": "",
+              "customdialect": "",
+              "iso3166_1": "GB",
+              "iso3166_2": "",
+              "languagecode": "eng_GB"
+            }
+          }
+        }
+      },
+      "version": {
+        "major": 4,
+        "minor": 0,
+        "patch": 1
+      },
+      "tags": {
+        "module_type": "ultrahigh"
+      }
+    }
+  },
+  "language_modules": {
+    "module-b29fd6d748df29d8f67087d4ceb1ec81-6e618052e5f4d47d63d03d6e608dfc3a-35a775b92f6c5cc4fa3733aaeda5e417": {
+      "name": "English",
+      "languages": {
+        "English": [
+          {
+            "iso639_2": "eng",
+            "iso639_3": "",
+            "glottocode": "",
+            "customdialect": "",
+            "iso3166_1": "",
+            "iso3166_2": ""
+          }
+        ]
+      },
+      "jsonpath": "da387e60dcd02cd0f4d8ada789fc10e8.json",
+      "version": {
+        "major": 3,
+        "minor": 0,
+        "patch": 1
+      }
+    }
+  },
+  "imported_configs": {
+    "Aaron Archer-XL": "339e22612cc848b2835ce6e3a86b7b80.json",
+    "Denel Honeyball-XL": "72c81a6256805affa1fdf18050c1a491.json",
+    "English": "da387e60dcd02cd0f4d8ada789fc10e8.json"
+  },
+  "unsupported_modules": {},
+  "file_usage": {
+    "c7d0200d90b0008f284926a8edece15f": [
+      "339e22612cc848b2835ce6e3a86b7b80.json",
+      "72c81a6256805affa1fdf18050c1a491.json"
+    ],
+    "e0a12efb97ee18a3bbe7d27817fc2070": [
+      "339e22612cc848b2835ce6e3a86b7b80.json"
+    ],
+    "75b1aa5ccbf6ee19ffd021efd64f913e": [
+      "339e22612cc848b2835ce6e3a86b7b80.json",
+      "72c81a6256805affa1fdf18050c1a491.json"
+    ],
+    "f6dd1ed558e35565a55ea3bb49744b31": [
+      "339e22612cc848b2835ce6e3a86b7b80.json"
+    ],
+    "d6b851380d4330ccffd19486f401eea7": [
+      "339e22612cc848b2835ce6e3a86b7b80.json",
+      "72c81a6256805affa1fdf18050c1a491.json"
+    ],
+    "36bba4b22b9d8474d0faeb0b1e0db24c": [
+      "339e22612cc848b2835ce6e3a86b7b80.json"
+    ],
+    "8d7a84a2826799acc05b1a8dbfb9237a": [
+      "339e22612cc848b2835ce6e3a86b7b80.json"
+    ],
+    "2f091e2ea4d2b0e786d811b705112416": [
+      "339e22612cc848b2835ce6e3a86b7b80.json"
+    ],
+    "ca5b7aabae42801d0034bf66f02e8567": [
+      "339e22612cc848b2835ce6e3a86b7b80.json"
+    ],
+    "9a5bc8585cdd9a438b3852071d476ab2": [
+      "339e22612cc848b2835ce6e3a86b7b80.json",
+      "72c81a6256805affa1fdf18050c1a491.json"
+    ],
+    "cab32e9f43800cdad770a21fb6c86e78": [
+      "339e22612cc848b2835ce6e3a86b7b80.json"
+    ],
+    "40442208d44e60984ba96e0e94092ca5": [
+      "72c81a6256805affa1fdf18050c1a491.json"
+    ],
+    "5deac40216c68109745e6c6046d31bc6": [
+      "72c81a6256805affa1fdf18050c1a491.json"
+    ],
+    "fc93262f86477ee001c510aa9f76997e": [
+      "72c81a6256805affa1fdf18050c1a491.json"
+    ],
+    "ed0f14f18ccab297e716ea1df2bc55e5": [
+      "72c81a6256805affa1fdf18050c1a491.json"
+    ],
+    "35ad1c4155fd6ded1a93fcd10dee6a89": [
+      "72c81a6256805affa1fdf18050c1a491.json"
+    ],
+    "3c2f4e2308ad663f0c7a5ec62b05c23f": [
+      "72c81a6256805affa1fdf18050c1a491.json"
+    ],
+    "d2b95bde91010b86cbcd2eed10313a83": [
+      "72c81a6256805affa1fdf18050c1a491.json"
+    ],
+    "35a775b92f6c5cc4fa3733aaeda5e417": [
+      "da387e60dcd02cd0f4d8ada789fc10e8.json"
+    ],
+    "c14bd7e0ad7364aa54c25515a4e2eefe": [
+      "da387e60dcd02cd0f4d8ada789fc10e8.json"
+    ],
+    "c7e76d2d889390919bd90d928af5ef2d": [
+      "da387e60dcd02cd0f4d8ada789fc10e8.json"
+    ],
+    "acc784b4d0ee75250b4d3a2ec7725661": [
+      "da387e60dcd02cd0f4d8ada789fc10e8.json"
+    ]
+  }
+}

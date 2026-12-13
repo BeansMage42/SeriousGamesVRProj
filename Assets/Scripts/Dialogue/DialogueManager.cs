@@ -4,7 +4,17 @@ using UnityEngine;
 using TMPro;
 using Ink.Runtime;
 using Unity.VisualScripting;
+using System;
+using Lingotion.Thespeon.Core;
+using Lingotion.Thespeon.Engine;
+using Lingotion.Thespeon.Inputs;
 using UnityEngine.InputSystem;
+
+
+
+#if UNITY_EDITOR
+using Unity.Burst;
+#endif
 
 public class DialogueManager : MonoBehaviour
 {
@@ -28,6 +38,11 @@ public class DialogueManager : MonoBehaviour
 
     public bool isPlaying { get; private set; }
 
+    public SimpleCharacter simpleCharacter;
+    private ThespeonComponent engine;
+    private AudioSource audioSource;
+    private List<float> audioData;
+    private AudioClip audioClip;
 
 
     //[SerializeField] private PlayerController player;
@@ -48,13 +63,14 @@ public class DialogueManager : MonoBehaviour
         {
             Instance = this;
         }
+        init();
        // variables = new DialogueVariables(loadGlobalsJSON);
     }
 
     // Start is called before the first frame update
-    void Start()
+    void init()
     {
-        //panel.SetActive(false);
+        panel.SetActive(false);
         isPlaying = false;
         currentTypeSpeed = dialogueSpeed;
 
@@ -65,13 +81,37 @@ public class DialogueManager : MonoBehaviour
             choicesText[index] = choice.GetComponentInChildren<TextMeshProUGUI>();
             index++;
         }
+        simpleCharacter.finishProcessingDialogue += BeginTyping;
+/*#if UNITY_EDITOR
+        if (BurstCompiler.Options.EnableBurstDebug)
+        {
+            Debug.LogWarning("[Warning] Burst Native Debug Mode Compilation is ON; performance will be slower in Editor when running Thespeon on CPU.");
+        }
+#endif
+
+        engine = GetComponent<ThespeonComponent>();
+        // Connect callback when audio is received from Thespeon
+        engine.OnAudioReceived += OnAudioPacketReceive;
+        // Initialize audio data buffer
+        audioData = new();
+        // Create a streaming audio clip for playback
+        audioClip = AudioClip.Create("ThespeonClip", 1024, 1, 44100, true, OnAudioRead);
+        // Start streaming audio from the clip
+        audioSource = GetComponent<AudioSource>();
+        audioSource.clip = audioClip;*/
     }
     private void Update()
     {
+       /* if (Keyboard.current.numpad1Key.wasPressedThisFrame)
+        {
+            print("keypressed");
+            MakeChoice(0);
+        }*/
         if (!isPlaying)
         {
             return;
         }
+        
         
     }
 
@@ -82,6 +122,7 @@ public class DialogueManager : MonoBehaviour
 
     public void EnterDialogueMode(TextAsset newStory, string name)
     {
+        print("engage");
         namePlate.text = name;
         currentStory = new Story(newStory.text);
         panel.SetActive(true);
@@ -128,8 +169,12 @@ public class DialogueManager : MonoBehaviour
             if (!isTyping)
             {
                 currentTypeSpeed = dialogueSpeed;
-                letters = currentStory.Continue().ToCharArray();
-                StartCoroutine(TypeDialogue(letters));
+                string temp = currentStory.Continue();
+                letters = temp.ToCharArray();
+                //print(letters);
+                // CreateAudio(temp);
+                simpleCharacter.createnewdialogue(letters);
+                //StartCoroutine(TypeDialogue(letters));
             }
 
 
@@ -144,6 +189,7 @@ public class DialogueManager : MonoBehaviour
         else
         {
             currentTypeSpeed = 0;
+          //  simpleCharacter
             Debug.Log("skip");
         }
     }
@@ -162,12 +208,13 @@ public class DialogueManager : MonoBehaviour
         {
             choices[i].gameObject.SetActive(false);
         }
-        if (choices.Length < 0)
+        if (choices.Length <= 0)
         {
             Debug.Log("unlock");
-
+            ContinueStory();
         }
     }
+    
 
     public void MakeChoice(int choiceIndex)
     {
@@ -175,7 +222,10 @@ public class DialogueManager : MonoBehaviour
         currentStory.ChooseChoiceIndex(choiceIndex);
         ContinueStory();
     }
-
+    private void BeginTyping()
+    {
+        StartCoroutine(TypeDialogue(letters));
+    }
     private IEnumerator TypeDialogue(char[] toType)
     {
         dialogueText.text = "";
@@ -213,4 +263,39 @@ public class DialogueManager : MonoBehaviour
             button.SetActive(state);
         }
     }
+
+    private void CreateAudio(string text)
+    {
+        print("begin mking audio" + text);
+        ThespeonInput input = new(new List<ThespeonInputSegment>() { new(text) });
+        engine.Synthesize(input, sessionID: "SampleSynthesisSession");
+        audioSource.Play();
+        print("end making audio");
+    }
+
+    // Simply add the received data to the audio buffer. 
+    void OnAudioPacketReceive(string sessionID, float[] data)
+    {
+        lock (audioData)
+        {
+            audioData.AddRange(data);
+        }
+    }
+
+    // Whenever the Unity audio thread needs data, it calls this function for us to fill the float[] data. 
+    void OnAudioRead(float[] data)
+    {
+        lock (audioData)
+        {
+            int currentCopyLength = Mathf.Min(data.Length, audioData.Count);
+            // take slice of buffer
+            audioData.CopyTo(0, data, 0, currentCopyLength);
+            audioData.RemoveRange(0, currentCopyLength);
+            if (currentCopyLength < data.Length)
+            {
+                Array.Fill(data, 0f, currentCopyLength, data.Length - currentCopyLength);
+            }
+        }
+    }
+
 }
